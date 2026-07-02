@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shri Vishwashraddha Ayurveda Chikitsalaya - Premium Ayurvedic care, diagnostics, and customized herbal treatments by Dr. Praveen.">
+  <title>AyurSmart | Shri Vishwashraddha Ayurveda Chikitsalaya</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom Design System styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premium Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">AYURSMART</div>
+    <div class="loader-bar-container">
+      <div class="loader-bar-progress" id="loader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Floating Leaf Particles Background -->
+  <div class="herbal-background" id="leaf-container"></div>
+
+  <!-- Navigation Custom Header -->
+  <nav class="navbar navbar-expand-lg navbar-custom navbar-dark">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-custom" href="#home">
+        <i class="fa-solid fa-leaf me-2"></i>AYURSMART
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Treatments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-3 me-lg-3">
+            <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Dark/Light Mode">
+              <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+          </li>
+          <li class="nav-item mt-3 mt-lg-0">
+            <a href="login.html" class="btn-premium btn-premium-filled">
+              <i class="fa-solid fa-user-md me-1"></i> Staff Portal
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="home">
+    <div class="container">
+      <span class="hero-subtitle">Shri Vishwashraddha Ayurveda</span>
+      <h1 class="hero-title mx-auto">Restore Balance, Vitality, & Harmony with Ayurvedic Wisdom</h1>
+      <p class="hero-desc">
+        Experience authentic, personalized health consultations and bespoke herbal remedies prepared on-site by Dr. Praveen. Empower your body's self-healing mechanisms.
+      </p>
+      <div class="hero-ctas">
+        <a href="tel:+919876543210" class="btn-premium btn-premium-filled">
+          <i class="fa-solid fa-phone me-1"></i> Call Clinic
+        </a>
+        <a href="https://wa.me/919876543210" target="_blank" class="btn-premium">
+          <i class="fa-brands fa-whatsapp me-1 text-success"></i> WhatsApp Us
+        </a>
+        <a href="#contact" class="btn-premium">
+          <i class="fa-solid fa-map-marker-alt me-1"></i> Visit Us
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About the Clinic Section -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 pr-lg-5">
+          <span class="section-subtitle">Founding Philosophy</span>
+          <h2 class="section-title">Rooted in Tradition, Focused on Your Long-Term Wellness</h2>
+          <p class="lead text-secondary mb-4">
+            Shri Vishwashraddha Ayurveda Chikitsalaya provides dedicated, high-quality consultation and classical detoxification schedules designed to realign your body’s unique doshas.
+          </p>
+          <p class="text-secondary mb-4">
+            Dr. Praveen blends classical text insights with contemporary diagnostic awareness to target deep-seated metabolic toxins, chronic joints distress, and digestive imbalances. All medicines are prepared in-clinic by our skilled medicine maker, ensuring complete purity and potency.
+          </p>
+          <div class="stats-grid">
+            <div class="stat-card glass-card">
+              <span class="stat-number" id="stat-years">15+</span>
+              <span class="stat-label">Years Practice</span>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-number" id="stat-patients">10k+</span>
+              <span class="stat-label">Patients Treated</span>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-number" id="stat-treatments">25+</span>
+              <span class="stat-label">Formulations</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+          <div class="glass-card p-4">
+            <h3 class="serif-font mb-4 text-center" style="color: var(--accent-gold);">Dr. Praveen</h3>
+            <div class="text-center mb-4">
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr. Praveen" class="img-fluid rounded-circle border border-warning" style="width: 200px; height: 200px; object-fit: cover;">
+            </div>
+            <p class="text-center font-italic text-secondary mb-3">"Ayurveda is not just treatment; it is a way to awaken the body's innate intelligence."</p>
+            <p class="text-secondary text-center small">B.A.M.S, MD (Ayurveda) | Chief Physician & Consultant</p>
+            
+            <!-- Timeline of clinic -->
+            <div class="timeline mt-5">
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <div class="timeline-year">2011</div>
+                <p class="text-secondary small">Dr. Praveen established the clinic with a vision for pure classical therapeutics.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <div class="timeline-year">2017</div>
+                <p class="text-secondary small">Expanded on-site pharmacy to prepare organic herbal decoctions directly.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <div class="timeline-year">2026</div>
+                <p class="text-secondary small">AyurSmart digital workflow deployed to streamline herbal preparation and patient care.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treatments / Services Section -->
+  <section class="section-padding bg-secondary-adjust" id="services" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-subtitle">Therapeutic Specialties</span>
+        <h2 class="section-title">Classical Ayurvedic Treatments</h2>
+      </div>
+
+      <div class="treatment-grid">
+        <!-- Treatment 1 -->
+        <div class="treatment-card glass-card">
+          <div>
+            <div class="treatment-icon"><i class="fa-solid fa-hands-holding"></i></div>
+            <h3 class="treatment-name serif-font">Abhyanga</h3>
+            <p class="treatment-desc">Full-body rhythmic massage using custom-blended warm herbal oils. Lubricates joints, increases circulation, and relieves physical stiffness.</p>
+          </div>
+          <button class="btn-premium btn-sm mt-3 open-treatment-modal" data-treatment="Abhyanga" data-duration="60 mins" data-process="Warm medicated oils are applied continuously across the body with specific strokes, followed by a mild herbal steam bath.">
+            Learn More
+          </button>
+        </div>
+        <!-- Treatment 2 -->
+        <div class="treatment-card glass-card">
+          <div>
+            <div class="treatment-icon"><i class="fa-solid fa-water"></i></div>
+            <h3 class="treatment-name serif-font">Shirodhara</h3>
+            <p class="treatment-desc">Continuous, soothing flow of warm medicated oil, decoction, or buttermilk poured over the forehead. Unbeatable for stress, anxiety, and sleep disorders.</p>
+          </div>
+          <button class="btn-premium btn-sm mt-3 open-treatment-modal" data-treatment="Shirodhara" data-duration="45 mins" data-process="A steady stream of warm herbal liquids is gently poured onto the third-eye chakra to deeply calm the central nervous system.">
+            Learn More
+          </button>
+        </div>
+        <!-- Treatment 3 -->
+        <div class="treatment-card glass-card">
+          <div>
+            <div class="treatment-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="treatment-name serif-font">Panchakarma</h3>
+            <p class="treatment-desc">The ultimate five-fold detoxification process designed to purge accumulated metabolic toxins and deeply restore systemic balance.</p>
+          </div>
+          <button class="btn-premium btn-sm mt-3 open-treatment-modal" data-treatment="Panchakarma" data-duration="7 to 21 days" data-process="A personalized multi-stage purification protocol including preparatory oiling/sweating, followed by targeted elimination therapies.">
+            Learn More
+          </button>
+        </div>
+        <!-- Treatment 4 -->
+        <div class="treatment-card glass-card">
+          <div>
+            <div class="treatment-icon"><i class="fa-solid fa-wind"></i></div>
+            <h3 class="treatment-name serif-font">Nasya</h3>
+            <p class="treatment-desc">Nasal administration of medicated drops. Highly effective for chronic sinusitis, allergies, respiratory issues, and neck area stiffness.</p>
+          </div>
+          <button class="btn-premium btn-sm mt-3 open-treatment-modal" data-treatment="Nasya" data-duration="30 mins" data-process="Face massage and steam followed by gentle administration of custom herbal oil drops into the nostrils to purge head congestion.">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section-padding" id="gallery">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-subtitle">Visual Experience</span>
+        <h2 class="section-title">Inside Our Sanctuary</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80">
+          <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80" alt="Ayurvedic Oils & Herbs">
+          <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Hot Stone Therapy">
+          <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80">
+          <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80" alt="Herbal Formulations">
+          <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" alt="Clinic Consulting Room">
+          <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80" alt="Medicine Preparation mortar">
+          <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Marquee Section -->
+  <section class="section-padding" id="testimonials" style="background: var(--bg-secondary); overflow: hidden;">
+    <div class="container-fluid p-0">
+      <div class="text-center mb-5">
+        <span class="section-subtitle">Real Recoveries</span>
+        <h2 class="section-title">Patient Testimonials</h2>
+      </div>
+
+      <div class="marquee-container">
+        <div class="marquee-content">
+          <!-- Card 1 -->
+          <div class="testimonial-card glass-card">
+            <div class="text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Dr. Praveen diagnosed my chronic lower back stiffness with absolute accuracy. The 7-day massage schedule along with fresh herbal decoctions completely restored my mobility."</p>
+            <div class="testimonial-author">
+              <div class="author-info">
+                <h4>Aravind Kumar</h4>
+                <span>Software Engineer</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="testimonial-card glass-card">
+            <div class="text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"My persistent migraines of 5 years vanished after undergoing Nasya and using Ashwagandha powders from the clinic. Extremely grateful to Dr. Praveen."</p>
+            <div class="testimonial-author">
+              <div class="author-info">
+                <h4>Sita Lakshmi</h4>
+                <span>Teacher</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="testimonial-card glass-card">
+            <div class="text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="testimonial-text">"The clinic is clean, hygienic, and authentic. The Shirodhara therapy is incredibly calming. I slept deeply for the first time in months."</p>
+            <div class="testimonial-author">
+              <div class="author-info">
+                <h4>Rahul Sharma</h4>
+                <span>Creative Director</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4 (Duplicate for seamless marquee loop) -->
+          <div class="testimonial-card glass-card">
+            <div class="text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Dr. Praveen diagnosed my chronic lower back stiffness with absolute accuracy. The 7-day massage schedule along with fresh herbal decoctions completely restored my mobility."</p>
+            <div class="testimonial-author">
+              <div class="author-info">
+                <h4>Aravind Kumar</h4>
+                <span>Software Engineer</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 5 (Duplicate for seamless marquee loop) -->
+          <div class="testimonial-card glass-card">
+            <div class="text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"My persistent migraines of 5 years vanished after undergoing Nasya and using Ashwagandha powders from the clinic. Extremely grateful to Dr. Praveen."</p>
+            <div class="testimonial-author">
+              <div class="author-info">
+                <h4>Sita Lakshmi</h4>
+                <span>Teacher</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (Accordion) -->
+  <section class="section-padding" id="faq">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-subtitle">Common Inquiries</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-trigger">
+            What should I expect during my first consultation? <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-content">
+            <p>Dr. Praveen performs a complete Ayurvedic assessment, examining your tongue, eyes, and pulse (Nadi Pariksha) alongside understanding your digestive cycles, sleep habits, and lifestyle to identify root imbalances.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">
+            Are the medicines prepared fresh at the clinic? <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-content">
+            <p>Yes. All herbal decoctions, powders, and medicated oils prescribed by Dr. Praveen are hand-made on-site by our dedicated Medicine Maker. This guarantees no synthetic additives or long storage degradation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">
+            How do I receive updates about my medicines? <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-content">
+            <p>We do not have a patient app portal. Instead, as soon as our Medicine Maker finishes preparing your custom compounds, the system automatically triggers a text SMS notification directly to your registered mobile number.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">
+            How do treatments like Shirodhara or Panchakarma work? <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-content">
+            <p>These treatments are scheduled on-site. Dr. Praveen defines the therapy type, durations, and instructions. Our staff schedules these sessions, and you receive SMS reminders for each scheduled day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Enquiry Section -->
+  <section class="section-padding" id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5 mb-5 mb-lg-0">
+          <span class="section-subtitle">Reach Out</span>
+          <h2 class="section-title">Visit Our Clinic</h2>
+          <p class="text-secondary mb-4">
+            Shri Vishwashraddha Ayurveda Chikitsalaya is situated in a quiet, calming environment optimal for recovery and wellness. Feel free to call us or walk in during operational hours.
+          </p>
+          <ul class="contact-info-list mb-4">
+            <li>
+              <i class="fa-solid fa-map-marker-alt"></i>
+              <div>
+                <strong>Address</strong><br>
+                1st Floor, Sri Hari Towers, opposite Central Library, Bengaluru, Karnataka - 560001
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Phone</strong><br>
+                <a href="tel:+919876543210">+91 98765 43210</a> (Consultation Booking)
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Clinic Hours</strong><br>
+                Monday - Saturday: 9:00 AM - 1:00 PM, 4:00 PM - 8:00 PM<br>
+                Sunday: Closed
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-7">
+          <div class="glass-card p-5">
+            <h3 class="serif-font mb-4" style="color: var(--accent-gold);">Send an Enquiry</h3>
+            <form id="enquiry-form">
+              <div class="row">
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom">Your Name</label>
+                  <input type="text" class="form-control-custom" id="enq-name" required placeholder="Enter name">
+                </div>
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom">Mobile Number</label>
+                  <input type="tel" class="form-control-custom" id="enq-mobile" required placeholder="Enter mobile">
+                </div>
+              </div>
+              <div class="form-group-custom">
+                <label class="form-label-custom">Message / Medical Concern</label>
+                <textarea class="form-control-custom" id="enq-message" rows="4" required placeholder="Explain your concern..."></textarea>
+              </div>
+              <button type="submit" class="btn-premium btn-premium-filled w-100 justify-content-center">
+                Submit Enquiry
+              </button>
+              <div class="alert alert-success mt-3 d-none" id="enq-success-alert">
+                Thank you! Your enquiry has been received. Our clinic staff will contact you shortly via phone or WhatsApp.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top border-secondary-adjust" style="border-color: var(--border-soft) !important;">
+    <div class="container text-center">
+      <p class="small text-secondary mb-0">
+        &copy; 2026 Shri Vishwashraddha Ayurveda Chikitsalaya. All Rights Reserved. Built with care for Dr. Praveen.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Gallery Modal -->
+  <div class="lightbox-modal" id="gallery-lightbox">
+    <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+    <div class="lightbox-content">
+      <img src="" id="lightbox-img" alt="Enlarged gallery item">
+    </div>
+  </div>
+
+  <!-- Treatment Details Modal -->
+  <div class="modal fade" id="treatmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card p-4 text-white" style="background: var(--bg-secondary); border: 1px solid var(--accent-gold);">
+        <div class="modal-header border-0 pb-0">
+          <h3 class="modal-title serif-font" id="treatmentModalName" style="color: var(--accent-gold);">Treatment Name</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <span class="text-secondary small uppercase">Standard Duration:</span>
+            <p id="treatmentModalDuration" class="fw-bold">60 mins</p>
+          </div>
+          <div>
+            <span class="text-secondary small uppercase">Therapy Process & Guidelines:</span>
+            <p id="treatmentModalProcess">Detailed therapeutic process description here.</p>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn-premium" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP Animation CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Main JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

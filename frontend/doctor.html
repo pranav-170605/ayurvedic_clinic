@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Portal | AyurSmart</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Protect route immediately on load -->
+  <script src="js/auth.js"></script>
+  <script>
+    const session = protectRoute('Doctor');
+    if (!session) window.location.href = 'login.html';
+  </script>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+      <div>
+        <div class="sidebar-logo">
+          <a href="index.html" class="text-decoration-none" style="color: var(--accent-gold);">
+            <i class="fa-solid fa-leaf me-2"></i>AYURSMART
+          </a>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-menu-item active" id="menu-overview">
+            <a href="#" onclick="switchSection('overview')">
+              <i class="fa-solid fa-chart-line"></i> Clinic Overview
+            </a>
+          </li>
+          <li class="sidebar-menu-item" id="menu-patients">
+            <a href="#" onclick="switchSection('patients')">
+              <i class="fa-solid fa-hospital-user"></i> Patient Directory
+            </a>
+          </li>
+          <li class="sidebar-menu-item" id="menu-prescriptions">
+            <a href="#" onclick="switchSection('prescriptions')">
+              <i class="fa-solid fa-file-prescription"></i> Prescribe & Treat
+            </a>
+          </li>
+          <li class="sidebar-menu-item" id="menu-reports">
+            <a href="#" onclick="switchSection('reports')">
+              <i class="fa-solid fa-file-invoice-dollar"></i> Reports & Logs
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user">
+        <span class="sidebar-user-name" id="user-profile-name">Dr. Praveen</span>
+        <span class="sidebar-user-role" id="user-profile-role">Chief Physician</span>
+        <button onclick="handleLogout()" class="btn-premium btn-sm w-100 justify-content-center">
+          <i class="fa-solid fa-right-from-bracket me-1"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-content">
+      <!-- Top header bar -->
+      <header class="dashboard-header">
+        <div>
+          <h1 class="serif-font" id="page-title">Clinic Overview</h1>
+          <span class="dashboard-title-desc" id="page-desc">Daily clinical operations summary</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <!-- Notification Bell -->
+          <div class="dropdown">
+            <button class="theme-toggle-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="noti-badge">0</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end glass-card p-3" style="width: 320px; max-height: 400px; overflow-y: auto;" id="noti-dropdown">
+              <li class="text-center py-2 text-secondary small">No new notifications</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: CLINIC OVERVIEW -->
+      <section id="sec-overview" class="dashboard-section">
+        <!-- Widget Grid -->
+        <div class="widget-grid">
+          <div class="glass-card widget-card">
+            <div class="widget-icon-container"><i class="fa-solid fa-users"></i></div>
+            <div class="widget-stats" id="widget-patients-count">0</div>
+            <div class="widget-title">Registered Patients</div>
+          </div>
+          <div class="glass-card widget-card">
+            <div class="widget-icon-container"><i class="fa-solid fa-file-prescription"></i></div>
+            <div class="widget-stats" id="widget-pending-meds">0</div>
+            <div class="widget-title">Pending Orders</div>
+          </div>
+          <div class="glass-card widget-card">
+            <div class="widget-icon-container"><i class="fa-solid fa-spa"></i></div>
+            <div class="widget-stats" id="widget-active-treatments">0</div>
+            <div class="widget-title">Active Treatments</div>
+          </div>
+          <div class="glass-card widget-card">
+            <div class="widget-icon-container"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="widget-stats" id="widget-today-visits">0</div>
+            <div class="widget-title">Today's Visits</div>
+          </div>
+        </div>
+
+        <div class="dashboard-row">
+          <!-- Left: Today's visits & Treatments scheduling -->
+          <div>
+            <div class="glass-card dashboard-panel">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0"><i class="fa-solid fa-user-clock me-2 text-warning"></i>Today's Patients visits</h3>
+                <button onclick="switchSection('patients')" class="btn-premium btn-sm">Add Visit</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle" style="background: transparent;">
+                  <thead>
+                    <tr class="border-bottom border-secondary-adjust" style="border-color: var(--border-soft) !important;">
+                      <th>Patient Name</th>
+                      <th>Time / Diagnosis</th>
+                      <th>Symptoms</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="today-visits-table-body">
+                    <tr>
+                      <td colspan="4" class="text-center text-secondary py-4">No visits logged for today yet. Use the Patient Directory to add a visit.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card dashboard-panel">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0"><i class="fa-solid fa-hand-holding-hand me-2 text-warning"></i>Active Treatments Today</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle" style="background: transparent;">
+                  <thead>
+                    <tr class="border-bottom border-secondary-adjust" style="border-color: var(--border-soft) !important;">
+                      <th>Patient</th>
+                      <th>Treatment</th>
+                      <th>Start Date</th>
+                      <th>Duration</th>
+                      <th>Instructions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="today-treatments-table-body">
+                    <tr>
+                      <td colspan="5" class="text-center text-secondary py-4">No treatments active for today.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Quick stats & Followups -->
+          <div>
+            <div class="glass-card dashboard-panel mb-4">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0"><i class="fa-solid fa-clock-rotate-left me-2 text-warning"></i>Today's Follow-Ups</h3>
+              </div>
+              <ul class="clinic-list" id="today-followups-list">
+                <li class="text-secondary small py-3 text-center">No follow-ups today</li>
+              </ul>
+            </div>
+
+            <div class="glass-card dashboard-panel">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0"><i class="fa-solid fa-box-open me-2 text-warning"></i>Pending Medicines</h3>
+              </div>
+              <ul class="clinic-list" id="dashboard-pending-meds-list">
+                <li class="text-secondary small py-3 text-center">No pending medicine maker orders</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PATIENT DIRECTORY -->
+      <section id="sec-patients" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-md-8">
+            <div class="glass-card p-3 d-flex align-items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass text-secondary ms-2"></i>
+              <input type="text" id="patient-search-input" class="form-control-custom border-0 bg-transparent" placeholder="Search patients by name or mobile number..." oninput="triggerPatientSearch()">
+            </div>
+          </div>
+          <div class="col-md-4 mt-3 mt-md-0">
+            <button class="btn-premium btn-premium-filled w-100 justify-content-center" data-bs-toggle="modal" data-bs-target="#newPatientModal">
+              <i class="fa-solid fa-user-plus me-1"></i> Register New Patient
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Patient List Grid -->
+          <div class="col-md-5">
+            <div class="glass-card dashboard-panel">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0">Search Results</h3>
+              </div>
+              <div class="list-group list-group-flush" id="patient-results-list" style="max-height: 500px; overflow-y: auto;">
+                <p class="text-secondary text-center py-4 mb-0">Type in search bar to display results</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete History Panel -->
+          <div class="col-md-7">
+            <div class="glass-card dashboard-panel" id="history-detail-panel" style="min-height: 500px;">
+              <div class="text-center py-5 text-secondary" id="history-placeholder">
+                <i class="fa-solid fa-notes-medical" style="font-size: 3rem; color: var(--border-color); margin-bottom: 1.5rem;"></i>
+                <h4 class="serif-font">No Patient Selected</h4>
+                <p class="small">Search and click a patient in the list to load their full demographics and medical records.</p>
+              </div>
+
+              <!-- History Details (hidden initially) -->
+              <div class="d-none" id="history-content">
+                <div class="d-flex justify-content-between align-items-start border-bottom border-secondary-adjust pb-3 mb-4" style="border-color: var(--border-soft) !important;">
+                  <div>
+                    <h3 class="serif-font mb-1 text-warning" id="hist-patient-name">Patient Name</h3>
+                    <div class="text-secondary small">
+                      <span id="hist-patient-age">0</span> yrs | <span id="hist-patient-gender">Male</span> | <i class="fa-solid fa-mobile-screen ms-2"></i> <span id="hist-patient-mobile">N/A</span>
+                    </div>
+                    <div class="text-secondary small mt-1"><i class="fa-solid fa-map-location-dot"></i> <span id="hist-patient-address">Address here</span></div>
+                  </div>
+                  <div class="d-flex flex-column gap-2">
+                    <button class="btn-premium btn-sm" id="btn-quick-diagnose"><i class="fa-solid fa-plus"></i> Prescribe / Diagnose</button>
+                    <button class="btn-premium btn-sm" id="btn-quick-treatment"><i class="fa-solid fa-calendar-plus"></i> Schedule Treatment</button>
+                  </div>
+                </div>
+
+                <!-- Tabs inside history -->
+                <ul class="nav nav-tabs border-0 gap-2 mb-4" id="historyTabs" role="tablist">
+                  <li class="nav-item">
+                    <button class="btn-premium active" id="tab-visits" data-bs-toggle="tab" data-bs-target="#panel-visits" type="button">Visit Notes</button>
+                  </li>
+                  <li class="nav-item">
+                    <button class="btn-premium" id="tab-presc" data-bs-toggle="tab" data-bs-target="#panel-presc" type="button">Prescriptions</button>
+                  </li>
+                  <li class="nav-item">
+                    <button class="btn-premium" id="tab-treat" data-bs-toggle="tab" data-bs-target="#panel-treat" type="button">Treatments</button>
+                  </li>
+                  <li class="nav-item">
+                    <button class="btn-premium" id="tab-remind" data-bs-toggle="tab" data-bs-target="#panel-remind" type="button">Reminders Log</button>
+                  </li>
+                </ul>
+
+                <div class="tab-content" id="historyTabsContent">
+                  <!-- Visit Logs Panel -->
+                  <div class="tab-pane fade show active" id="panel-visits">
+                    <div id="history-visits-timeline" class="position-relative ps-3" style="border-left: 2px solid var(--border-soft);">
+                      <!-- Visit items loaded here -->
+                    </div>
+                  </div>
+                  <!-- Prescriptions Panel -->
+                  <div class="tab-pane fade" id="panel-presc">
+                    <div id="history-prescriptions-list">
+                      <!-- Presc items loaded here -->
+                    </div>
+                  </div>
+                  <!-- Treatment Schedules Panel -->
+                  <div class="tab-pane fade" id="panel-treat">
+                    <div id="history-treatments-list">
+                      <!-- Treatments loaded here -->
+                    </div>
+                  </div>
+                  <!-- Reminders SMS log -->
+                  <div class="tab-pane fade" id="panel-remind">
+                    <div id="history-reminders-list">
+                      <!-- SMS log loaded here -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRESCRIBE & TREAT -->
+      <section id="sec-prescriptions" class="dashboard-section d-none">
+        <div class="row">
+          <!-- Left: Prescription Writer -->
+          <div class="col-lg-7">
+            <div class="glass-card dashboard-panel">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0"><i class="fa-solid fa-feather-pointed text-warning me-2"></i>Write Diagnosis & Prescription</h3>
+              </div>
+              
+              <div class="form-group-custom">
+                <label class="form-label-custom">Selected Patient</label>
+                <div class="d-flex gap-2">
+                  <input type="text" id="presc-patient-display" class="form-control-custom" readonly placeholder="Select a patient from Directory first..." style="background: rgba(255,255,255,0.03);">
+                  <button type="button" class="btn-premium" onclick="switchSection('patients')">Choose</button>
+                </div>
+                <input type="hidden" id="presc-patient-id">
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom">Visit Date</label>
+                  <input type="date" id="presc-visit-date" class="form-control-custom">
+                </div>
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom">Diagnosis / Ayurvedic Assessment</label>
+                  <input type="text" id="presc-diagnosis" class="form-control-custom" placeholder="e.g. Vata Vyadhi / Joint distress">
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom">Symptoms Reported</label>
+                  <textarea id="presc-symptoms" class="form-control-custom" rows="2" placeholder="Symptoms..."></textarea>
+                </div>
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom">Doctor General Notes</label>
+                  <textarea id="presc-notes" class="form-control-custom" rows="2" placeholder="Dietary advices, precautions..."></textarea>
+                </div>
+              </div>
+
+              <div class="border-top border-secondary-adjust pt-4 mt-4" style="border-color: var(--border-soft) !important;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h4 class="serif-font mb-0 text-warning">Herbal Formulas / Medicines</h4>
+                  <button type="button" class="btn-premium btn-sm" onclick="addMedicineRow()"><i class="fa-solid fa-plus"></i> Add Item</button>
+                </div>
+                <div id="medicines-container">
+                  <!-- Medicine rows dynamically added here -->
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 justify-content-end mt-4">
+                <button type="button" class="btn-premium" onclick="submitPrescription('Draft')"><i class="fa-solid fa-floppy-disk"></i> Save Draft</button>
+                <button type="button" class="btn-premium btn-premium-filled" onclick="submitPrescription('Sent')"><i class="fa-solid fa-paper-plane"></i> Send to Medicine Maker</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Schedule Treatment & Follow-ups -->
+          <div class="col-lg-5">
+            <!-- Treatment Scheduler -->
+            <div class="glass-card dashboard-panel mb-4">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0"><i class="fa-solid fa-calendar-plus text-warning me-2"></i>Schedule Treatment Schedule</h3>
+              </div>
+              <form id="treatment-schedule-form">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Treatment Type</label>
+                  <select id="schedule-treatment-id" class="form-control-custom" required>
+                    <option value="">Select Treatment...</option>
+                  </select>
+                </div>
+                <div class="row">
+                  <div class="col-md-6 form-group-custom">
+                    <label class="form-label-custom">Start Date</label>
+                    <input type="date" id="schedule-start-date" class="form-control-custom" required>
+                  </div>
+                  <div class="col-md-6 form-group-custom">
+                    <label class="form-label-custom">Number of Days</label>
+                    <input type="number" id="schedule-days" class="form-control-custom" required min="1" max="60" value="7">
+                  </div>
+                </div>
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Schedule Rhythm</label>
+                  <select id="schedule-rhythm" class="form-control-custom">
+                    <option value="Daily">Daily</option>
+                    <option value="Alternate Days">Alternate Days</option>
+                    <option value="Weekly">Weekly</option>
+                  </select>
+                </div>
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Special Instructions</label>
+                  <textarea id="schedule-instructions" class="form-control-custom" rows="2" placeholder="e.g. Focus on lower lumbar region..."></textarea>
+                </div>
+                <button type="submit" class="btn-premium btn-premium-filled w-100 justify-content-center">
+                  Confirm Treatment Schedule
+                </button>
+              </form>
+            </div>
+
+            <!-- Follow-up Scheduler -->
+            <div class="glass-card dashboard-panel">
+              <div class="panel-title-bar">
+                <h3 class="serif-font mb-0"><i class="fa-solid fa-clock-rotate-left text-warning me-2"></i>Schedule Follow-Up Date</h3>
+              </div>
+              <form id="followup-schedule-form">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Follow-Up Date</label>
+                  <input type="date" id="followup-date" class="form-control-custom" required>
+                </div>
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Consultation Objective / Reason</label>
+                  <input type="text" id="followup-reason" class="form-control-custom" placeholder="e.g. Pain relief check, pulse review">
+                </div>
+                <button type="submit" class="btn-premium btn-premium-filled w-100 justify-content-center">
+                  Schedule Follow-Up
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: REPORTS & AUDIT LOGS -->
+      <section id="sec-reports" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-md-4">
+            <div class="glass-card p-4">
+              <h4 class="serif-font mb-3 text-warning">Select Report Type</h4>
+              <div class="list-group list-group-flush gap-2" id="report-type-selector">
+                <button class="btn-premium text-start active" onclick="selectReportType('daily')">Daily Operations Summary</button>
+                <button class="btn-premium text-start" onclick="selectReportType('monthly')">Monthly Analytical Audit</button>
+                <button class="btn-premium text-start" onclick="selectReportType('medicine')">Dispensed Medicines & Cost</button>
+                <button class="btn-premium text-start" onclick="selectReportType('treatment')">Therapeutic Schedule logs</button>
+                <button class="btn-premium text-start" onclick="selectReportType('followup')">Scheduled Follow-Ups list</button>
+              </div>
+
+              <!-- Parameter Filters -->
+              <div class="border-top border-secondary-adjust mt-4 pt-4" style="border-color: var(--border-soft) !important;">
+                <h5 class="serif-font mb-3 text-warning">Configure Parameters</h5>
+                
+                <!-- Date Filter (for Daily) -->
+                <div class="form-group-custom" id="filter-date-group">
+                  <label class="form-label-custom">Target Date</label>
+                  <input type="date" id="filter-date" class="form-control-custom">
+                </div>
+
+                <!-- Month Filter (for Monthly) -->
+                <div class="row d-none" id="filter-month-group">
+                  <div class="col-6 form-group-custom">
+                    <label class="form-label-custom">Year</label>
+                    <input type="number" id="filter-year" class="form-control-custom" value="2026">
+                  </div>
+                  <div class="col-6 form-group-custom">
+                    <label class="form-label-custom">Month</label>
+                    <select id="filter-month" class="form-control-custom">
+                      <option value="01">January</option>
+                      <option value="02">February</option>
+                      <option value="03">March</option>
+                      <option value="04">April</option>
+                      <option value="05">May</option>
+                      <option value="06" selected>June</option>
+                      <option value="07">July</option>
+                      <option value="08">August</option>
+                      <option value="09">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12">December</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Date Range Filter (for Medicine / Treatment / Followups) -->
+                <div class="row d-none" id="filter-range-group">
+                  <div class="col-6 form-group-custom">
+                    <label class="form-label-custom">Start Date</label>
+                    <input type="date" id="filter-start-date" class="form-control-custom">
+                  </div>
+                  <div class="col-6 form-group-custom">
+                    <label class="form-label-custom">End Date</label>
+                    <input type="date" id="filter-end-date" class="form-control-custom">
+                  </div>
+                </div>
+
+                <button class="btn-premium btn-premium-filled w-100 justify-content-center mt-3" onclick="generateReport()">
+                  <i class="fa-solid fa-file-invoice"></i> Compile Report
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report Viewer Frame -->
+          <div class="col-md-8">
+            <div class="glass-card p-4" id="report-output-panel" style="min-height: 500px;">
+              <div class="text-center py-5 text-secondary" id="report-output-placeholder">
+                <i class="fa-solid fa-print" style="font-size: 3rem; color: var(--border-color); margin-bottom: 1.5rem;"></i>
+                <h4 class="serif-font">Ready to Generate</h4>
+                <p class="small">Choose a report format and configure date bounds, then click Compile to aggregate database audits.</p>
+              </div>
+
+              <!-- Printable Report Template -->
+              <div class="d-none report-view" id="report-view-content">
+                <div class="d-flex justify-content-end mb-4 print-hide-button">
+                  <button class="btn-premium btn-sm" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+                </div>
+                
+                <div class="report-header">
+                  <h2 class="serif-font mb-1 text-warning">Shri Vishwashraddha Ayurveda Chikitsalaya</h2>
+                  <p class="small text-secondary mb-3">Chief Physician: Dr. Praveen | Bangalore</p>
+                  <h4 class="serif-font" id="rep-title">DAILY OPERATIONS SHEET</h4>
+                  <p class="small text-secondary" id="rep-parameters">Date: 2026-06-30</p>
+                </div>
+
+                <!-- Dynamic summaries render here -->
+                <div id="report-aggregates-container" class="row mb-4">
+                  <!-- e.g. Patient count, Revenue totals -->
+                </div>
+
+                <div id="report-tables-container">
+                  <!-- Detail tables render here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- REGISTRATION MODAL -->
+  <div class="modal fade" id="newPatientModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card p-4 text-white" style="background: var(--bg-secondary); border: 1px solid var(--accent-gold);">
+        <div class="modal-header border-0 pb-0">
+          <h3 class="modal-title serif-font text-warning">Register New Patient</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="new-patient-form">
+          <div class="modal-body">
+            <div class="form-group-custom">
+              <label class="form-label-custom">Full Name</label>
+              <input type="text" id="reg-name" class="form-control-custom" required placeholder="e.g. Anand Sharma">
+            </div>
+            <div class="form-group-custom">
+              <label class="form-label-custom">Mobile Number</label>
+              <input type="tel" id="reg-mobile" class="form-control-custom" required placeholder="e.g. 9876543210">
+            </div>
+            <div class="row">
+              <div class="col-md-6 form-group-custom">
+                <label class="form-label-custom">Age</label>
+                <input type="number" id="reg-age" class="form-control-custom" placeholder="e.g. 35">
+              </div>
+              <div class="col-md-6 form-group-custom">
+                <label class="form-label-custom">Gender</label>
+                <select id="reg-gender" class="form-control-custom">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group-custom">
+              <label class="form-label-custom">Email (Optional)</label>
+              <input type="email" id="reg-email" class="form-control-custom" placeholder="e.g. anand@gmail.com">
+            </div>
+            <div class="form-group-custom">
+              <label class="form-label-custom">Residential Address</label>
+              <textarea id="reg-address" class="form-control-custom" rows="2" placeholder="Address..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn-premium" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-premium btn-premium-filled">Register Patient</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom Doctor Dashboard JS -->
+  <script src="js/doctor.js?v=3"></script>
+</body>
+</html>
